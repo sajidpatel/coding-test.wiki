@@ -245,7 +245,7 @@ This section bridges the gap between the high-level architecture and the impleme
 
 ## Component Interactions
 
-graph TD
+graph TD
 
 A\[Event Handler\] --> B\[Notification Manager\]
 
@@ -261,7 +261,7 @@ F --> G\[Logging and Reporting Service\]
 
 D --> G
 
-## Data Flow
+## Data Flow
 
 1.  Event Handler receives system events (e.g., order created, shipment updated)
 2.  Notification Manager determines required action based on event type and queues the notification request
@@ -400,9 +400,9 @@ All API requests should be made to: [https://{{smsnotification](about:blank)\_ur
 
 All API requests require an API key to be included in the header:
 
-Authorization: Bearer YOUR\_API\_KEY
+Authorization: Bearer YOUR\_API\_KEY
 
-### 
+
 
 ### API Endpoints
 
@@ -530,9 +530,9 @@ json
 
 ####   
 
-
 
-##### Check Message Status
+
+##### Check Message Status
 
 **GET** /messages/{notification\_id}
 
@@ -540,7 +540,7 @@ Retrieve the status and details of a sent notification.
 
 Response:
 
-{
+{
 
 "message\_id": "ntf-abcde12345",
 
@@ -556,7 +556,7 @@ Response:
 
 }
 
-##### List messages
+##### List messages
 
 **GET** /messages
 
@@ -572,7 +572,7 @@ Query parameters:
 
 Response:
 
-{
+{
 
 "messages": \[
 
@@ -602,7 +602,7 @@ Response:
 
 }
 
-#### Template Api
+#### Template Api
 
 ##### Create Template
 
@@ -612,7 +612,7 @@ Create a new message template.
 
 Request body:
 
-{
+{
 
 "name": "order\_created",
 
@@ -620,11 +620,11 @@ Request body:
 
 }
 
-
+
 
 Response:
 
-{
+{
 
 "template\_id": "tmp-ord-created-001",
 
@@ -636,7 +636,7 @@ Response:
 
 }
 
-##### Update Template
+##### Update Template
 
 **PUT** /templates/{template\_id}
 
@@ -644,17 +644,16 @@ Update an existing message template.
 
 Request body:
 
-{
+{
 
 "content": "Dear {{customer\_name}}, we're pleased to confirm that your order #{{order\_number}} has been successfully created. Thank you for choosing our service!"
 
 }
 
-
 
 Response:
 
-{
+{
 
 "template\_id": "tmp-ord-created-001",
 
@@ -666,7 +665,7 @@ Response:
 
 }
 
-##### Get Template
+##### Get Template
 
 **GET** /templates/{template\_id}
 
@@ -674,7 +673,7 @@ Retrieve a specific template.
 
 Response:
 
-{
+{
 
 "template\_id": "tmp-ord-created-001",
 
@@ -688,7 +687,7 @@ Response:
 
 }
 
-##### Delete Template
+##### Delete Template
 
 **GET** /templates/{template\_id}
 
@@ -696,7 +695,7 @@ Deletes the sms template
 
 Response:
 
-{
+{
 
 "template\_id": "tmp-welcome-001",
 
@@ -704,7 +703,7 @@ Response:
 
 }
 
-#####   
+##### 
 List Templates
 
 **GET** /templates
@@ -718,7 +717,7 @@ Query parameters:
 
 Response:
 
-{
+{
 
 "templates": \[
 
@@ -754,11 +753,11 @@ Response:
 
 }
 
-## Error Handling
+## Error Handling
 
 All endpoints return standard HTTP status codes. In case of an error, the response body will contain more details:
 
-{
+{
 
 "error": {
 
@@ -770,17 +769,17 @@ All endpoints return standard HTTP status codes. In case of an error, the respon
 
 }
 
-## Rate Limiting
+## Rate Limiting
 
 API requests are limited to 1000 requests per minute per API key. The current rate limit status is returned in the headers of each response:
 
-X-RateLimit-Limit: 1000
+X-RateLimit-Limit: 1000
 
 X-RateLimit-Remaining: 999
 
 X-RateLimit-Reset: 1623760500
 
-
+
 
 ## Notes:
 
